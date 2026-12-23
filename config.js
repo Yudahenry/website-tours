@@ -33,47 +33,27 @@ const SITE_CONFIG = {
     placeholderColor: "#1f4735"
   },
 
-  // Why Travel With Us (3 key advantages — keep factual, no unverified claims)
+  // Why Travel With Us (4 key advantages)
   whyUs: [
     {
-      title: "Dedicated local team",
+      title: "Private car",
       description:
-        "From route planning to hotel pickup, our coordinators and drivers work together to keep every trip clear and on schedule."
+        "Travel comfortably in a private, air-conditioned vehicle reserved exclusively for your group."
     },
     {
-      title: "Flexible private itineraries",
+      title: "Hotel pickup",
       description:
-        "We travel at your pace with clear hourly plans that can be adjusted around traffic, weather, and the stops you prefer."
+        "We pick you up and drop you off directly at your hotel or villa at the agreed time."
     },
     {
-      title: "Transparent communication",
+      title: "Flexible plan",
       description:
-        "We share practical details upfront—including the Bali foreign tourist levy and temple dress code—with no surprise terms."
-    }
-  ],
-
-  // Our Team (update names, roles, languages, and photos anytime)
-  team: [
-    {
-      name: "Made",
-      role: "Founder & Operations Lead",
-      languages: "English, Indonesian, Balinese",
-      image: "images/team-1.jpg",
-      placeholderColor: "#214b37"
+        "Our hourly itineraries can be adjusted around traffic, weather, and the stops you prefer."
     },
     {
-      name: "Putu",
-      role: "Tour Coordinator",
-      languages: "English, Indonesian",
-      image: "images/team-2.jpg",
-      placeholderColor: "#1b3f33"
-    },
-    {
-      name: "Komang",
-      role: "Private Driver & Guest Support",
-      languages: "English, Indonesian",
-      image: "images/team-3.jpg",
-      placeholderColor: "#2b4d3e"
+      title: "Direct WhatsApp contact",
+      description:
+        "Reach us directly on WhatsApp for clear communication, timing updates, and trip questions."
     }
   ],
 
@@ -81,33 +61,15 @@ const SITE_CONFIG = {
   services: [
     {
       id: "private-day-tour",
-      title: "Private Day Tour",
+      title: "Private Day Tours",
       description:
         "Curated full-day itineraries across Ubud, East Bali, and Mount Batur designed exclusively for your group."
-    },
-    {
-      id: "multi-day-package",
-      title: "Multi-Day Package",
-      description:
-        "Connected day-by-day Bali routes covering temples, highlands, waterfalls, and coastal areas at a relaxed pace."
-    },
-    {
-      id: "airport-transfer",
-      title: "Airport Transfer",
-      description:
-        "Direct pickup and drop-off between Ngurah Rai International Airport and your hotel or villa in Bali."
     },
     {
       id: "car-with-driver",
       title: "Car with Driver",
       description:
-        "Private air-conditioned vehicle with an experienced local driver for flexible hourly or full-day travel."
-    },
-    {
-      id: "custom-trip",
-      title: "Custom Trip",
-      description:
-        "Tell us the places you want to visit and our team will help arrange a practical, time-balanced itinerary."
+        "Private air-conditioned vehicle with a local driver for flexible hourly or full-day travel around Bali."
     }
   ],
 

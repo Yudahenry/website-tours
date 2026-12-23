@@ -839,7 +839,6 @@
 
   hydrateBranding();
   renderAboutAndWhyUs();
-  renderTeam();
   renderTours();
   renderServices();
   renderVehicles();

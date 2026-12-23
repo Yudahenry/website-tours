@@ -1760,6 +1760,11 @@ select[aria-invalid="true"] {
 
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
+    max-width: 860px;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1773,8 +1778,6 @@ select[aria-invalid="true"] {
   }
 
   .info-grid,
-  .why-grid,
-  .team-grid,
   .vehicles-grid,
   .reviews-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1798,8 +1801,11 @@ select[aria-invalid="true"] {
     gap: 3.5rem;
   }
 
-  .tours-grid,
-  .services-grid {
+  .why-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tours-grid {
     grid-template-columns: repeat(3, 1fr);
     align-items: stretch;
   }
