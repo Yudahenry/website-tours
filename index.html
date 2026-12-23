@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Made Bali Tours — Private Day Tours in Bali</title>
+  <meta
+    name="description"
+    content="Private day tours in Bali at your pace. Explore Ubud Culture Day, East Bali Scenery, and Mount Batur Sunrise."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Made Bali Tours home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="10" r="4.2" fill="currentColor" class="mark-sun" />
+            <path d="M3 17.5C6.5 14 9.5 13 12 13C14.5 13 17.5 14 21 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M5 20.5C8 18.2 10 17.5 12 17.5C14 17.5 16 18.2 19 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </span>
+        <span class="brand-text" id="header-brand">Made Bali Tours</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#tours" class="nav-link">Tours</a>
+        <a href="#before-you-go" class="nav-link">Before you go</a>
+        <a href="#booking" class="nav-cta">Book a day</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" id="hero-media" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <p class="eyebrow hero-anim" style="--anim-delay: 0ms">Bali Private Day Tours</p>
+          <h1 id="hero-title" class="hero-anim" style="--anim-delay: 110ms">Private day tours in Bali, at your pace</h1>
+          <p class="hero-subtitle hero-anim" id="hero-subtitle" style="--anim-delay: 220ms">
+            Explore Ubud, East Bali, and Mount Batur with simple hourly itineraries designed for unhurried private travel.
+          </p>
+          <div class="hero-actions hero-anim" style="--anim-delay: 330ms">
+            <a href="#booking" class="btn btn-accent btn-shine">
+              <span>Plan my day</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#tours" class="btn btn-outline-light">View tours</a>
+          </div>
+        </div>
+
+        <!-- Quick Trip Planner (glass bar) -->
+        <form class="quick-planner hero-anim" id="quick-planner" style="--anim-delay: 440ms" aria-label="Quick trip planner">
+          <div class="qp-field">
+            <label for="qp-tour">Tour</label>
+            <select id="qp-tour" name="tour">
+              <option value="">Choose a route</option>
+              <!-- Populated from config.js -->
+            </select>
+          </div>
+          <div class="qp-divider" aria-hidden="true"></div>
+          <div class="qp-field">
+            <label for="qp-date">Date</label>
+            <input type="date" id="qp-date" name="date" />
+          </div>
+          <div class="qp-divider" aria-hidden="true"></div>
+          <div class="qp-field qp-field-narrow">
+            <label for="qp-guests">Guests</label>
+            <input type="number" id="qp-guests" name="guests" min="1" step="1" placeholder="2" inputmode="numeric" />
+          </div>
+          <button type="submit" class="btn btn-primary qp-submit">
+            <span>Continue</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Factual highlights bar -->
+    <section class="highlights-bar" aria-label="Tour highlights">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+          <div>
+            <p class="highlight-title">Private Day Pace</p>
+            <p class="highlight-desc">Unhurried hourly itineraries</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17l6-6 4 4 8-8" />
+              <path d="M14 7h7v7" />
+            </svg>
+          </span>
+          <div>
+            <p class="highlight-title">Three Curated Routes</p>
+            <p class="highlight-desc">Ubud, East Bali &amp; Mount Batur</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.3 8.3 0 0 1-4-.9L3 20l1-5.2A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z" />
+            </svg>
+          </span>
+          <div>
+            <p class="highlight-title">WhatsApp Booking Flow</p>
+            <p class="highlight-desc">Clear form with instant message draft</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tour Packages -->
+    <section class="section" id="tours" aria-labelledby="tours-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Day Tours</p>
+          <h2 id="tours-heading">Three routes across Bali</h2>
+          <p class="section-lead">
+            Pick a day itinerary that fits your energy level. Times shown are approximate.
+          </p>
+        </div>
+
+        <div class="tours-grid" id="tours-grid">
+          <!-- Rendered dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Before you go -->
+    <section class="section section-tinted" id="before-you-go" aria-labelledby="info-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Good to know</p>
+          <h2 id="info-heading">Before you go</h2>
+          <p class="section-lead">
+            A few practical details to keep in mind when planning your day in Bali.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card reveal" style="--reveal-delay: 0ms">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <circle cx="12" cy="12" r="2.5" />
+                <path d="M6 12h.01M18 12h.01" />
+              </svg>
+            </div>
+            <h3>Foreign tourist levy</h3>
+            <p>
+              Bali charges a foreign tourist levy of <strong>IDR 150,000 per person</strong>.
+              This levy is not included in the tour price.
+            </p>
+          </article>
+
+          <article class="info-card reveal" style="--reveal-delay: 110ms">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3L4 9h16L12 3z" />
+                <path d="M6 9v10M18 9v10M10 9v10M14 9v10" />
+                <path d="M4 19h16" />
+              </svg>
+            </div>
+            <h3>Temple dress code</h3>
+            <p>
+              When visiting temples, please keep your <strong>shoulders covered</strong> and wear a
+              <strong>sarong</strong>. Dressing respectfully helps you enter smoothly.
+            </p>
+          </article>
+
+          <article class="info-card reveal" style="--reveal-delay: 220ms">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <h3>Travel times &amp; traffic</h3>
+            <p>
+              Bali road conditions can change throughout the day. All pickup, stop, and return
+              times are estimates and depend on local traffic.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Booking Form -->
+    <section class="section" id="booking" aria-labelledby="booking-heading">
+      <div class="container booking-layout">
+        <div class="booking-copy reveal">
+          <p class="section-kicker">Reservation</p>
+          <h2 id="booking-heading">Plan your day</h2>
+          <p class="section-lead">
+            Send your preferred tour, date, group size, and pickup area. Submitting this form
+            opens WhatsApp with your details ready to send.
+          </p>
+          <p class="booking-note">
+            Every field below is required. Dates must be today or later, with at least 1 guest.
+          </p>
+        </div>
+
+        <div class="booking-card reveal" style="--reveal-delay: 120ms">
+          <div class="status-banner" id="whatsapp-status" role="status" hidden></div>
+
+          <form id="booking-form" novalidate>
+            <div class="field">
+              <label for="guest-name">Name</label>
+              <input
+                type="text"
+                id="guest-name"
+                name="name"
+                autocomplete="name"
+                placeholder="Your full name"
+                required
+              />
+              <p class="field-error" id="error-name" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="tour-select">Tour</label>
+              <select id="tour-select" name="tour" required>
+                <option value="">Select a tour</option>
+                <!-- Options populated from config.js -->
+              </select>
+              <p class="field-error" id="error-tour" aria-live="polite"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="tour-date">Date</label>
+                <input
+                  type="date"
+                  id="tour-date"
+                  name="date"
+                  required
+                />
+                <p class="field-error" id="error-date" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="guest-count">Guests</label>
+                <input
+                  type="number"
+                  id="guest-count"
+                  name="guests"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="2"
+                  required
+                />
+                <p class="field-error" id="error-guests" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pickup-area">Pickup hotel / area</label>
+              <input
+                type="text"
+                id="pickup-area"
+                name="pickup"
+                placeholder="e.g. Hotel name in Seminyak, Ubud, or Canggu"
+                required
+              />
+              <p class="field-error" id="error-pickup" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="booking-submit">
+              Continue to WhatsApp
+            </button>
+
+            <p class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand" id="footer-brand">Made Bali Tours</p>
+        <p class="footer-meta" id="footer-location">Bali, Indonesia</p>
+      </div>
+      <div class="footer-links">
+        <a href="#tours">Tours</a>
+        <a href="#before-you-go">Before you go</a>
+        <a href="#booking">Book</a>
+      </div>
+      <p class="footer-copy">
+        &copy; <span id="footer-year"></span> <span id="footer-business-name">Made Bali Tours</span>. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
