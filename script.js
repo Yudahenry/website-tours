@@ -113,7 +113,19 @@
     if (aboutDesc && about.description) aboutDesc.textContent = about.description;
     if (aboutMedia) {
       if (about.placeholderColor) aboutMedia.style.backgroundColor = about.placeholderColor;
-      loadOptionalImage(aboutMedia, about.teamPhoto, (config.businessName || "Made Bali Tours") + " team");
+      loadOptionalImage(
+        aboutMedia,
+        about.teamPhoto,
+        (config.businessName || "Made Bali Tours") + " team",
+        function (loaded) {
+          if (loaded) {
+            aboutMedia.classList.add("is-zoomable");
+            aboutMedia.addEventListener("click", function () {
+              openLightbox(about.teamPhoto, (config.businessName || "Made Bali Tours") + " team");
+            });
+          }
+        }
+      );
     }
 
     const whyGrid = document.getElementById("why-grid");
@@ -190,15 +202,48 @@
     });
   }
 
-  function openLightbox(src, caption) {
-    const lightbox = document.getElementById("lightbox");
+  const lightboxState = {
+    items: [],
+    index: 0
+  };
+
+  function updateLightboxView() {
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxCaption = document.getElementById("lightbox-caption");
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    const current = lightboxState.items[lightboxState.index];
+    if (!current || !lightboxImg) return;
+
+    lightboxImg.src = current.src;
+    lightboxImg.alt = current.caption || "";
+    if (lightboxCaption) {
+      const countLabel =
+        lightboxState.items.length > 1
+          ? " (" + String(lightboxState.index + 1) + " / " + String(lightboxState.items.length) + ")"
+          : "";
+      lightboxCaption.textContent = (current.caption || "") + countLabel;
+    }
+
+    const hasMultiple = lightboxState.items.length > 1;
+    if (prevBtn) prevBtn.hidden = !hasMultiple;
+    if (nextBtn) nextBtn.hidden = !hasMultiple;
+  }
+
+  function openLightbox(itemsOrSrc, captionOrIndex) {
+    const lightbox = document.getElementById("lightbox");
     const lightboxClose = document.getElementById("lightbox-close");
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = caption || "";
-    if (lightboxCaption) lightboxCaption.textContent = caption || "";
+    if (!lightbox) return;
+
+    if (Array.isArray(itemsOrSrc)) {
+      lightboxState.items = itemsOrSrc;
+      lightboxState.index = typeof captionOrIndex === "number" ? captionOrIndex : 0;
+    } else {
+      lightboxState.items = [{ src: itemsOrSrc, caption: captionOrIndex || "" }];
+      lightboxState.index = 0;
+    }
+
+    updateLightboxView();
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     if (lightboxClose) lightboxClose.focus();
@@ -233,10 +278,9 @@
       loadOptionalImage(media, photos[0].src, photos[0].caption || tour.name, function (loaded, imgEl) {
         if (loaded && imgEl) {
           mainImgRef = imgEl;
-          imgEl.style.cursor = "zoom-in";
-          imgEl.addEventListener("click", function () {
-            const current = photos[activePhotoIndex] || photos[0];
-            openLightbox(current.src, current.caption || tour.name);
+          media.classList.add("is-zoomable");
+          media.addEventListener("click", function () {
+            openLightbox(photos, activePhotoIndex);
           });
         }
       });
@@ -465,6 +509,10 @@
     if (!grid || !Array.isArray(config.vehicles)) return;
     grid.innerHTML = "";
 
+    const vehicleLightboxItems = config.vehicles.map(function (v) {
+      return { src: v.image, caption: v.name + " — " + v.capacity };
+    });
+
     config.vehicles.forEach(function (vehicle, index) {
       const card = document.createElement("article");
       card.className = "vehicle-card reveal";
@@ -473,7 +521,14 @@
       const media = document.createElement("div");
       media.className = "vehicle-media";
       if (vehicle.placeholderColor) media.style.backgroundColor = vehicle.placeholderColor;
-      loadOptionalImage(media, vehicle.image, vehicle.name);
+      loadOptionalImage(media, vehicle.image, vehicle.name, function (loaded) {
+        if (loaded) {
+          media.classList.add("is-zoomable");
+          media.addEventListener("click", function () {
+            openLightbox(vehicleLightboxItems, index);
+          });
+        }
+      });
 
       const badge = document.createElement("span");
       badge.className = "vehicle-badge";
@@ -500,7 +555,6 @@
       body.appendChild(notes);
 
       card.appendChild(media);
-      if (thumbStrip) card.appendChild(thumbStrip);
       card.appendChild(body);
       grid.appendChild(card);
     });
@@ -510,6 +564,8 @@
     const grid = document.getElementById("gallery-grid");
     const lightbox = document.getElementById("lightbox");
     const lightboxClose = document.getElementById("lightbox-close");
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
     if (!grid || !Array.isArray(config.gallery)) return;
 
     grid.innerHTML = "";
@@ -520,20 +576,36 @@
       document.body.style.overflow = "";
     }
 
+    function stepLightbox(delta) {
+      if (lightboxState.items.length <= 1) return;
+      lightboxState.index =
+        (lightboxState.index + delta + lightboxState.items.length) % lightboxState.items.length;
+      updateLightboxView();
+    }
+
     if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (prevBtn) prevBtn.addEventListener("click", function () { stepLightbox(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { stepLightbox(1); });
     if (lightbox) {
       lightbox.addEventListener("click", function (event) {
         if (event.target === lightbox) closeLightbox();
       });
     }
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+      if (!lightbox || lightbox.hidden) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") stepLightbox(-1);
+      if (event.key === "ArrowRight") stepLightbox(1);
+    });
+
+    const galleryItems = config.gallery.map(function (g) {
+      return { src: g.src, caption: g.caption || "Bali scenery" };
     });
 
     config.gallery.forEach(function (item, index) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "gallery-item reveal";
+      btn.className = "gallery-item reveal is-zoomable";
       btn.style.setProperty("--reveal-delay", String(index * 80) + "ms");
       btn.setAttribute("aria-label", "View photo: " + (item.caption || "Bali scenery"));
       if (item.placeholderColor) btn.style.backgroundColor = item.placeholderColor;
@@ -548,7 +620,7 @@
       });
 
       btn.addEventListener("click", function () {
-        openLightbox(item.src, item.caption);
+        openLightbox(galleryItems, index);
       });
 
       grid.appendChild(btn);

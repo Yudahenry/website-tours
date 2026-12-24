@@ -1807,6 +1807,7 @@ html.js-reveal .reveal.is-visible {
   max-height: 76vh;
   border-radius: var(--radius-md);
   object-fit: contain;
+  background: #ffffff;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
@@ -1814,6 +1815,45 @@ html.js-reveal .reveal.is-visible {
   color: #e6efe8;
   font-size: 0.94rem;
   text-align: center;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.85rem;
+  height: 2.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(22, 58, 42, 0.72);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-nav[hidden] {
+  display: none;
+}
+
+.lightbox-nav:hover {
+  background: var(--primary);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-prev {
+  left: 1rem;
+}
+
+.lightbox-next {
+  right: 1rem;
+}
+
+.is-zoomable {
+  cursor: zoom-in;
 }
 
 .lightbox-close {
