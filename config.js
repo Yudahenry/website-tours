@@ -133,7 +133,15 @@ const SITE_CONFIG = {
       duration: "About 10 hours",
       difficulty: "Moderate to challenging trek",
       price: "Price on request",
-      image: "images/mount-batur.jpg",
+      image: "images/batur-1-sunrise.jpg",
+      photos: [
+        { src: "images/batur-1-sunrise.jpg", caption: "Sunrise viewpoint above the clouds" },
+        { src: "images/batur-2-jeep.jpg", caption: "Morning sunrise viewpoint" },
+        { src: "images/batur-3-summit.jpg", caption: "Summit ridge overlooking Lake Batur" },
+        { src: "images/batur-4-clouds.jpg", caption: "Sea of clouds at dawn" },
+        { src: "images/batur-5-hotspring.jpg", caption: "Natural hot spring after the trek" },
+        { src: "images/batur-6-lake-pool.jpg", caption: "Hot spring pool overlooking Lake Batur" }
+      ],
       placeholderColor: "#2b4d3e",
       itinerary: [
         { time: "02:00", activity: "Hotel pickup" },
