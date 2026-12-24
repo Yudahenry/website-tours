@@ -109,7 +109,13 @@ const SITE_CONFIG = {
       duration: "About 12 hours",
       difficulty: "Many stairs",
       price: "Price on request",
-      image: "images/east-bali.jpg",
+      image: "images/east-1-lempuyang.jpg",
+      photos: [
+        { src: "images/east-1-lempuyang.jpg", caption: "Lempuyang Temple (Gates of Heaven)" },
+        { src: "images/east-2-tirta-gangga.jpg", caption: "Tirta Gangga royal water garden" },
+        { src: "images/east-3-tukad-cepung.jpg", caption: "Tukad Cepung cave waterfall" },
+        { src: "images/east-4-waterfall.jpg", caption: "Tukad Cepung waterfall canyon" }
+      ],
       placeholderColor: "#1b3f33",
       itinerary: [
         { time: "06:00", activity: "Hotel pickup" },
