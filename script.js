@@ -913,33 +913,57 @@
       return;
     }
 
+    document.documentElement.classList.add("js-reveal");
+
+    function revealVisibleItems() {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      revealItems.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh + 60) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
     const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 60px 0px" }
     );
 
     revealItems.forEach(function (el) {
       observer.observe(el);
     });
+
+    window.addEventListener("scroll", revealVisibleItems, { passive: true });
+    window.setTimeout(revealVisibleItems, 120);
   }
 
-  hydrateBranding();
-  renderAboutAndWhyUs();
-  renderTours();
-  renderServices();
-  renderVehicles();
-  renderGalleryAndLightbox();
-  renderReviews();
-  renderFAQs();
-  setupBookingForm();
-  setupQuickPlanner();
-  setupMobileMenu();
-  setupAnimations();
+  [
+    hydrateBranding,
+    renderAboutAndWhyUs,
+    renderTours,
+    renderServices,
+    renderVehicles,
+    renderGalleryAndLightbox,
+    renderReviews,
+    renderFAQs,
+    setupBookingForm,
+    setupQuickPlanner,
+    setupMobileMenu,
+    setupAnimations
+  ].forEach(function (fn) {
+    try {
+      fn();
+    } catch (err) {
+      console.error("Init error in " + fn.name + ":", err);
+    }
+  });
 })();
