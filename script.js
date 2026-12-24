@@ -184,9 +184,24 @@
       body.appendChild(langs);
 
       card.appendChild(media);
+      if (thumbStrip) card.appendChild(thumbStrip);
       card.appendChild(body);
       grid.appendChild(card);
     });
+  }
+
+  function openLightbox(src, caption) {
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || "";
+    if (lightboxCaption) lightboxCaption.textContent = caption || "";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (lightboxClose) lightboxClose.focus();
   }
 
   function renderTours() {
@@ -202,17 +217,105 @@
       card.className = "tour-card reveal";
       card.style.setProperty("--reveal-delay", String(index * 110) + "ms");
 
+      const photos =
+        Array.isArray(tour.photos) && tour.photos.length > 0
+          ? tour.photos
+          : [{ src: tour.image, caption: tour.name + " in Bali" }];
+      let activePhotoIndex = 0;
+
       const media = document.createElement("div");
       media.className = "tour-media";
       if (tour.placeholderColor) {
         media.style.backgroundColor = tour.placeholderColor;
       }
-      loadOptionalImage(media, tour.image, tour.name + " in Bali");
+
+      let mainImgRef = null;
+      loadOptionalImage(media, photos[0].src, photos[0].caption || tour.name, function (loaded, imgEl) {
+        if (loaded && imgEl) {
+          mainImgRef = imgEl;
+          imgEl.style.cursor = "zoom-in";
+          imgEl.addEventListener("click", function () {
+            const current = photos[activePhotoIndex] || photos[0];
+            openLightbox(current.src, current.caption || tour.name);
+          });
+        }
+      });
 
       const badge = document.createElement("span");
       badge.className = "tour-badge";
       badge.textContent = tour.label || "Tour";
       media.appendChild(badge);
+
+      let thumbStrip = null;
+      if (photos.length > 1) {
+        const counter = document.createElement("span");
+        counter.className = "tour-photo-count";
+        counter.textContent = "1 / " + String(photos.length);
+        media.appendChild(counter);
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "tour-media-nav tour-media-prev";
+        prevBtn.setAttribute("aria-label", "Previous photo for " + tour.name);
+        prevBtn.innerHTML =
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "tour-media-nav tour-media-next";
+        nextBtn.setAttribute("aria-label", "Next photo for " + tour.name);
+        nextBtn.innerHTML =
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+
+        thumbStrip = document.createElement("div");
+        thumbStrip.className = "tour-thumbs";
+
+        const thumbButtons = [];
+        function setTourPhoto(nextIndex) {
+          activePhotoIndex = (nextIndex + photos.length) % photos.length;
+          const chosen = photos[activePhotoIndex];
+          if (mainImgRef) {
+            mainImgRef.src = chosen.src;
+            mainImgRef.alt = chosen.caption || tour.name;
+          }
+          counter.textContent = String(activePhotoIndex + 1) + " / " + String(photos.length);
+          thumbButtons.forEach(function (tb, tbIdx) {
+            tb.classList.toggle("is-active", tbIdx === activePhotoIndex);
+          });
+        }
+
+        prevBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          setTourPhoto(activePhotoIndex - 1);
+        });
+        nextBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          setTourPhoto(activePhotoIndex + 1);
+        });
+
+        photos.forEach(function (photo, pIndex) {
+          const thumbBtn = document.createElement("button");
+          thumbBtn.type = "button";
+          thumbBtn.className = "tour-thumb" + (pIndex === 0 ? " is-active" : "");
+          thumbBtn.setAttribute("aria-label", "Show photo " + String(pIndex + 1) + ": " + (photo.caption || tour.name));
+
+          const thumbImg = document.createElement("img");
+          thumbImg.src = photo.src;
+          thumbImg.alt = photo.caption || tour.name;
+          thumbImg.loading = "lazy";
+          thumbBtn.appendChild(thumbImg);
+
+          thumbBtn.addEventListener("click", function () {
+            setTourPhoto(pIndex);
+          });
+
+          thumbButtons.push(thumbBtn);
+          thumbStrip.appendChild(thumbBtn);
+        });
+
+        media.appendChild(prevBtn);
+        media.appendChild(nextBtn);
+      }
 
       const body = document.createElement("div");
       body.className = "tour-body";
@@ -311,6 +414,7 @@
       body.appendChild(footer);
 
       card.appendChild(media);
+      if (thumbStrip) card.appendChild(thumbStrip);
       card.appendChild(body);
       grid.appendChild(card);
 
@@ -396,6 +500,7 @@
       body.appendChild(notes);
 
       card.appendChild(media);
+      if (thumbStrip) card.appendChild(thumbStrip);
       card.appendChild(body);
       grid.appendChild(card);
     });
@@ -404,22 +509,10 @@
   function renderGalleryAndLightbox() {
     const grid = document.getElementById("gallery-grid");
     const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxCaption = document.getElementById("lightbox-caption");
     const lightboxClose = document.getElementById("lightbox-close");
     if (!grid || !Array.isArray(config.gallery)) return;
 
     grid.innerHTML = "";
-
-    function openLightbox(src, caption) {
-      if (!lightbox || !lightboxImg) return;
-      lightboxImg.src = src;
-      lightboxImg.alt = caption || "";
-      if (lightboxCaption) lightboxCaption.textContent = caption || "";
-      lightbox.hidden = false;
-      document.body.style.overflow = "hidden";
-      if (lightboxClose) lightboxClose.focus();
-    }
 
     function closeLightbox() {
       if (!lightbox) return;

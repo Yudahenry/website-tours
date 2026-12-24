@@ -82,7 +82,15 @@ const SITE_CONFIG = {
       duration: "About 9 hours",
       difficulty: "Easy walk",
       price: "Price on request",
-      image: "images/ubud-culture.jpg",
+      image: "images/ubud-1-penglipuran.jpg",
+      photos: [
+        { src: "images/ubud-1-penglipuran.jpg", caption: "Penglipuran traditional village" },
+        { src: "images/ubud-2-tirta-empul.jpg", caption: "Tirta Empul holy water temple" },
+        { src: "images/ubud-3-swing.jpg", caption: "Jungle swing above the rice terraces" },
+        { src: "images/ubud-4-tegallalang.jpg", caption: "Tegallalang rice terraces" },
+        { src: "images/ubud-5-ubud-lunch.jpg", caption: "Lunch stop in Ubud" },
+        { src: "images/ubud-6-ubud-market.jpg", caption: "Ubud center & local craft market" }
+      ],
       placeholderColor: "#214b37",
       itinerary: [
         { time: "08:30", activity: "Hotel pickup" },
