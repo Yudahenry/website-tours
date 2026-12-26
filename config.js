@@ -154,6 +154,134 @@ const SITE_CONFIG = {
     }
   ],
 
+  // Custom Trip Destinations (grouped by area: Ubud, East Bali, North Bali, South Bali)
+  customTripDestinations: [
+    // Ubud
+    {
+      id: "dest-penglipuran",
+      name: "Penglipuran Village",
+      area: "Ubud",
+      durationMinutes: 60,
+      durationLabel: "About 1 hour",
+      image: "images/ubud-1-penglipuran.jpg",
+      placeholderColor: "#214b37"
+    },
+    {
+      id: "dest-tirta-empul",
+      name: "Tirta Empul Temple",
+      area: "Ubud",
+      durationMinutes: 75,
+      durationLabel: "About 1 hr 15 min",
+      image: "images/ubud-2-tirta-empul.jpg",
+      placeholderColor: "#1f4735"
+    },
+    {
+      id: "dest-tegallalang",
+      name: "Tegallalang Rice Terraces",
+      area: "Ubud",
+      durationMinutes: 90,
+      durationLabel: "About 1.5 hours",
+      image: "images/ubud-4-tegallalang.jpg",
+      placeholderColor: "#23533d"
+    },
+    {
+      id: "dest-ubud-center",
+      name: "Ubud Center & Art Market",
+      area: "Ubud",
+      durationMinutes: 90,
+      durationLabel: "About 1.5 hours",
+      image: "images/ubud-6-ubud-market.jpg",
+      placeholderColor: "#2b4d3e"
+    },
+
+    // East Bali
+    {
+      id: "dest-lempuyang",
+      name: "Lempuyang Temple",
+      area: "East Bali",
+      durationMinutes: 120,
+      durationLabel: "About 2 hours",
+      image: "images/east-1-lempuyang.jpg",
+      placeholderColor: "#1b3f33"
+    },
+    {
+      id: "dest-tirta-gangga",
+      name: "Tirta Gangga Water Garden",
+      area: "East Bali",
+      durationMinutes: 75,
+      durationLabel: "About 1 hr 15 min",
+      image: "images/east-2-tirta-gangga.jpg",
+      placeholderColor: "#214b37"
+    },
+    {
+      id: "dest-tukad-cepung",
+      name: "Tukad Cepung Waterfall",
+      area: "East Bali",
+      durationMinutes: 90,
+      durationLabel: "About 1.5 hours",
+      image: "images/east-3-tukad-cepung.jpg",
+      placeholderColor: "#193a2c"
+    },
+
+    // North Bali
+    {
+      id: "dest-batur-viewpoint",
+      name: "Kintamani & Mount Batur Viewpoint",
+      area: "North Bali",
+      durationMinutes: 90,
+      durationLabel: "About 1.5 hours",
+      image: "images/batur-1-sunrise.jpg",
+      placeholderColor: "#2b4d3e"
+    },
+    {
+      id: "dest-batur-hotspring",
+      name: "Batur Natural Hot Spring",
+      area: "North Bali",
+      durationMinutes: 120,
+      durationLabel: "About 2 hours",
+      image: "images/batur-5-hotspring.jpg",
+      placeholderColor: "#1f4735"
+    },
+    {
+      id: "dest-ulun-danu",
+      name: "Ulun Danu Beratan Temple",
+      area: "North Bali",
+      durationMinutes: 75,
+      durationLabel: "About 1 hr 15 min",
+      image: "images/ulun-danu.jpg",
+      placeholderColor: "#163a2a"
+    },
+
+    // South Bali
+    {
+      id: "dest-uluwatu",
+      name: "Uluwatu Cliff Temple",
+      area: "South Bali",
+      durationMinutes: 90,
+      durationLabel: "About 1.5 hours",
+      image: "images/south-uluwatu.jpg",
+      placeholderColor: "#1e4434"
+    },
+    {
+      id: "dest-padang-beach",
+      name: "Padang Padang & Melasti Coast",
+      area: "South Bali",
+      durationMinutes: 90,
+      durationLabel: "About 1.5 hours",
+      image: "images/south-coast.jpg",
+      placeholderColor: "#26523f"
+    },
+    {
+      id: "dest-tanah-lot",
+      name: "Tanah Lot Sea Temple",
+      area: "South Bali",
+      durationMinutes: 75,
+      durationLabel: "About 1 hr 15 min",
+      image: "images/south-tanah-lot.jpg",
+      placeholderColor: "#1a3c2d"
+    }
+  ],
+
   // Our Vehicles (update models, capacities, and photo paths in images/)
   vehicles: [
     {

@@ -947,6 +947,363 @@
     });
   }
 
+  function formatDurationMinutes(totalMinutes) {
+    if (!totalMinutes || totalMinutes <= 0) return "0 hours";
+    const hours = Math.floor(totalMinutes / 60);
+    const mins = totalMinutes % 60;
+    if (hours === 0) return String(mins) + " min";
+    if (mins === 0) return String(hours) + (hours === 1 ? " hour" : " hours");
+    return String(hours) + (hours === 1 ? " hr " : " hrs ") + String(mins) + " min";
+  }
+
+  function hasFarApartAreas(areasSet) {
+    if (areasSet.size >= 3) return true;
+    const has = function (name) {
+      return areasSet.has(name);
+    };
+    if (has("North Bali") && has("South Bali")) return true;
+    if (has("East Bali") && has("South Bali")) return true;
+    if (has("East Bali") && has("North Bali")) return true;
+    return false;
+  }
+
+  function renderCustomTrip() {
+    const groupsContainer = document.getElementById("custom-destinations-groups");
+    const otherInput = document.getElementById("custom-other-places");
+    const selectionError = document.getElementById("error-custom-selection");
+    const summaryEmpty = document.getElementById("custom-summary-empty");
+    const summaryList = document.getElementById("custom-summary-list");
+    const totalTimeEl = document.getElementById("custom-total-time");
+    const warningBanner = document.getElementById("custom-route-warning");
+    const whatsappStatus = document.getElementById("custom-whatsapp-status");
+    const form = document.getElementById("custom-trip-form");
+    const submitBtn = document.getElementById("custom-submit");
+    const feedback = document.getElementById("custom-form-feedback");
+
+    const nameInput = document.getElementById("custom-name");
+    const dateInput = document.getElementById("custom-date");
+    const guestsInput = document.getElementById("custom-guests");
+    const pickupInput = document.getElementById("custom-pickup");
+    const pickupTimeInput = document.getElementById("custom-pickup-time");
+    const notesInput = document.getElementById("custom-notes");
+
+    if (!groupsContainer || !form || !Array.isArray(config.customTripDestinations)) return;
+
+    const today = getTodayISO();
+    if (dateInput) dateInput.min = today;
+
+    const whatsappNumber = cleanPhoneNumber(config.whatsappNumber);
+    const isBookingActive = whatsappNumber.length > 0;
+    if (!isBookingActive) {
+      if (whatsappStatus) {
+        whatsappStatus.textContent = "Online booking is not active yet";
+        whatsappStatus.hidden = false;
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Online booking is not active yet";
+      }
+    }
+
+    const selectedIds = new Set();
+    const areaOrder = ["Ubud", "East Bali", "North Bali", "South Bali"];
+    const destinations = config.customTripDestinations;
+
+    function updateSummary() {
+      const selectedDests = destinations.filter(function (d) {
+        return selectedIds.has(d.id);
+      });
+      const otherText = otherInput ? otherInput.value.trim() : "";
+
+      if (selectionError && (selectedDests.length > 0 || otherText)) {
+        selectionError.textContent = "";
+        if (otherInput) otherInput.removeAttribute("aria-invalid");
+      }
+
+      const hasAny = selectedDests.length > 0 || otherText.length > 0;
+      if (summaryEmpty) summaryEmpty.hidden = hasAny;
+      if (summaryList) {
+        summaryList.hidden = !hasAny;
+        summaryList.innerHTML = "";
+
+        selectedDests.forEach(function (dest) {
+          const li = document.createElement("li");
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = dest.name + " (" + dest.area + ")";
+          const durSpan = document.createElement("span");
+          durSpan.textContent = dest.durationLabel || formatDurationMinutes(dest.durationMinutes);
+          li.appendChild(nameSpan);
+          li.appendChild(durSpan);
+          summaryList.appendChild(li);
+        });
+
+        if (otherText) {
+          const li = document.createElement("li");
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = "Other: " + otherText;
+          const durSpan = document.createElement("span");
+          durSpan.textContent = "Custom";
+          li.appendChild(nameSpan);
+          li.appendChild(durSpan);
+          summaryList.appendChild(li);
+        }
+      }
+
+      const totalMinutes = selectedDests.reduce(function (sum, d) {
+        return sum + (Number(d.durationMinutes) || 0);
+      }, 0);
+      if (totalTimeEl) {
+        totalTimeEl.textContent = formatDurationMinutes(totalMinutes);
+      }
+
+      const areasSet = new Set(
+        selectedDests.map(function (d) {
+          return d.area;
+        })
+      );
+      const totalPlaceCount = selectedDests.length + (otherText ? 1 : 0);
+      const showWarning = totalPlaceCount > 4 || hasFarApartAreas(areasSet);
+      if (warningBanner) {
+        warningBanner.hidden = !showWarning;
+      }
+    }
+
+    groupsContainer.innerHTML = "";
+
+    areaOrder.forEach(function (areaName) {
+      const areaDests = destinations.filter(function (d) {
+        return d.area === areaName;
+      });
+      if (areaDests.length === 0) return;
+
+      const group = document.createElement("div");
+      group.className = "area-group reveal";
+
+      const header = document.createElement("div");
+      header.className = "area-group-header";
+
+      const title = document.createElement("h3");
+      title.className = "area-group-title";
+      title.textContent = areaName;
+
+      const count = document.createElement("span");
+      count.className = "area-group-count";
+      count.textContent = String(areaDests.length) + " places";
+
+      header.appendChild(title);
+      header.appendChild(count);
+
+      const grid = document.createElement("div");
+      grid.className = "destinations-grid";
+
+      areaDests.forEach(function (dest) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "dest-card";
+        card.setAttribute("aria-pressed", "false");
+
+        const media = document.createElement("div");
+        media.className = "dest-media";
+        if (dest.placeholderColor) media.style.backgroundColor = dest.placeholderColor;
+        loadOptionalImage(media, dest.image, dest.name + " in " + dest.area);
+
+        const areaPill = document.createElement("span");
+        areaPill.className = "dest-area-pill";
+        areaPill.textContent = dest.area;
+        media.appendChild(areaPill);
+
+        const check = document.createElement("span");
+        check.className = "dest-check";
+        check.setAttribute("aria-hidden", "true");
+        check.innerHTML =
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+        media.appendChild(check);
+
+        const body = document.createElement("div");
+        body.className = "dest-body";
+
+        const name = document.createElement("p");
+        name.className = "dest-name";
+        name.textContent = dest.name;
+
+        const dur = document.createElement("p");
+        dur.className = "dest-duration";
+        dur.textContent = "Est. visit: " + (dest.durationLabel || formatDurationMinutes(dest.durationMinutes));
+
+        body.appendChild(name);
+        body.appendChild(dur);
+
+        card.appendChild(media);
+        card.appendChild(body);
+
+        card.addEventListener("click", function () {
+          const willSelect = !selectedIds.has(dest.id);
+          if (willSelect) {
+            selectedIds.add(dest.id);
+          } else {
+            selectedIds.delete(dest.id);
+          }
+          card.classList.toggle("is-selected", willSelect);
+          card.setAttribute("aria-pressed", willSelect ? "true" : "false");
+          updateSummary();
+        });
+
+        grid.appendChild(card);
+      });
+
+      group.appendChild(header);
+      group.appendChild(grid);
+      groupsContainer.appendChild(group);
+    });
+
+    if (otherInput) {
+      otherInput.addEventListener("input", function () {
+        updateSummary();
+        if (feedback) feedback.textContent = "";
+      });
+    }
+
+    nameInput.addEventListener("input", function () {
+      clearFieldError(nameInput, "error-custom-name");
+      if (feedback) feedback.textContent = "";
+    });
+    dateInput.addEventListener("input", function () {
+      clearFieldError(dateInput, "error-custom-date");
+      if (feedback) feedback.textContent = "";
+    });
+    guestsInput.addEventListener("input", function () {
+      clearFieldError(guestsInput, "error-custom-guests");
+      if (feedback) feedback.textContent = "";
+    });
+    pickupInput.addEventListener("input", function () {
+      clearFieldError(pickupInput, "error-custom-pickup");
+      if (feedback) feedback.textContent = "";
+    });
+    pickupTimeInput.addEventListener("input", function () {
+      clearFieldError(pickupTimeInput, "error-custom-pickup-time");
+      if (feedback) feedback.textContent = "";
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (feedback) feedback.textContent = "";
+
+      if (!isBookingActive) {
+        if (feedback) feedback.textContent = "Online booking is not active yet";
+        return;
+      }
+
+      const selectedDests = destinations.filter(function (d) {
+        return selectedIds.has(d.id);
+      });
+      const otherText = otherInput ? otherInput.value.trim() : "";
+      const name = nameInput.value.trim();
+      const dateValue = dateInput.value;
+      const guestsRaw = guestsInput.value.trim();
+      const guests = Number(guestsRaw);
+      const pickup = pickupInput.value.trim();
+      const pickupTime = pickupTimeInput.value;
+      const notes = notesInput ? notesInput.value.trim() : "";
+      const currentToday = getTodayISO();
+
+      let firstInvalid = null;
+
+      if (selectedDests.length === 0 && !otherText) {
+        if (selectionError) {
+          selectionError.textContent =
+            "Please select at least one destination or enter other places you want to visit.";
+        }
+        if (otherInput) {
+          otherInput.setAttribute("aria-invalid", "true");
+          firstInvalid = firstInvalid || otherInput;
+        }
+      } else if (selectionError) {
+        selectionError.textContent = "";
+        if (otherInput) otherInput.removeAttribute("aria-invalid");
+      }
+
+      if (!name) {
+        setFieldError(nameInput, "error-custom-name", "Please enter your name.");
+        firstInvalid = firstInvalid || nameInput;
+      } else {
+        clearFieldError(nameInput, "error-custom-name");
+      }
+
+      if (!dateValue) {
+        setFieldError(dateInput, "error-custom-date", "Please select a tour date.");
+        firstInvalid = firstInvalid || dateInput;
+      } else if (dateValue < currentToday) {
+        setFieldError(dateInput, "error-custom-date", "Please choose today or a future date.");
+        firstInvalid = firstInvalid || dateInput;
+      } else {
+        clearFieldError(dateInput, "error-custom-date");
+      }
+
+      if (!guestsRaw || !Number.isFinite(guests) || guests < 1 || !Number.isInteger(guests)) {
+        setFieldError(guestsInput, "error-custom-guests", "Please enter at least 1 guest.");
+        firstInvalid = firstInvalid || guestsInput;
+      } else {
+        clearFieldError(guestsInput, "error-custom-guests");
+      }
+
+      if (!pickup) {
+        setFieldError(pickupInput, "error-custom-pickup", "Please enter your pickup hotel or area.");
+        firstInvalid = firstInvalid || pickupInput;
+      } else {
+        clearFieldError(pickupInput, "error-custom-pickup");
+      }
+
+      if (!pickupTime) {
+        setFieldError(pickupTimeInput, "error-custom-pickup-time", "Please select a pickup time.");
+        firstInvalid = firstInvalid || pickupTimeInput;
+      } else {
+        clearFieldError(pickupTimeInput, "error-custom-pickup-time");
+      }
+
+      if (firstInvalid) {
+        if (feedback) feedback.textContent = "Please check the highlighted fields before requesting a quote.";
+        firstInvalid.focus();
+        return;
+      }
+
+      const totalMinutes = selectedDests.reduce(function (sum, d) {
+        return sum + (Number(d.durationMinutes) || 0);
+      }, 0);
+
+      const destLines = selectedDests.map(function (d) {
+        return "- " + d.name + " (" + d.area + ", " + (d.durationLabel || formatDurationMinutes(d.durationMinutes)) + ")";
+      });
+      if (otherText) {
+        destLines.push("- Other places: " + otherText);
+      }
+
+      const messageLines = [
+        "Hello " + (config.businessName || "Made Bali Tours") + " team, we would like to request a quote for a Custom Trip.",
+        "",
+        "Selected destinations:",
+        destLines.join("\n"),
+        "Estimated visit time (excluding travel): " + formatDurationMinutes(totalMinutes),
+        "",
+        "Name: " + name,
+        "Date: " + dateValue,
+        "Guests: " + guests,
+        "Pickup hotel/area: " + pickup,
+        "Pickup time: " + pickupTime
+      ];
+
+      if (notes) {
+        messageLines.push("Notes: " + notes);
+      }
+
+      const whatsappUrl =
+        "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(messageLines.join("\n"));
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+
+    updateSummary();
+  }
+
   function setupAnimations() {
     const header = document.querySelector(".site-header");
     const heroMedia = document.getElementById("hero-media");
@@ -1022,6 +1379,7 @@
     hydrateBranding,
     renderAboutAndWhyUs,
     renderTours,
+    renderCustomTrip,
     renderServices,
     renderVehicles,
     renderGalleryAndLightbox,

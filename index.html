@@ -34,6 +34,7 @@
         <a href="#home" class="nav-link">Home</a>
         <a href="#about" class="nav-link">About Us</a>
         <a href="#tours" class="nav-link">Tours</a>
+        <a href="#custom-trip" class="nav-link">Custom Trip</a>
         <a href="#services" class="nav-link">Services</a>
         <a href="#gallery" class="nav-link">Gallery</a>
         <a href="#reviews" class="nav-link">Reviews</a>
@@ -201,8 +202,147 @@
       </div>
     </section>
 
-    <!-- 4. Services -->
-    <section class="section" id="services" aria-labelledby="services-heading">
+    <!-- 4. Custom Trip: Build Your Own Bali Day -->
+    <section class="section" id="custom-trip" aria-labelledby="custom-trip-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Custom Trip</p>
+          <h2 id="custom-trip-heading">Build Your Own Bali Day</h2>
+          <p class="section-lead">
+            Select the places you want to visit by area or add your own stops, then send your plan to our team for a custom route and quote.
+          </p>
+        </div>
+
+        <div class="custom-trip-layout">
+          <div class="custom-trip-builder">
+            <div id="custom-destinations-groups" class="destination-groups">
+              <!-- Destination cards grouped by area from config.js -->
+            </div>
+
+            <div class="custom-other-card reveal">
+              <div class="field custom-other-field">
+                <label for="custom-other-places">Other places you want to visit</label>
+                <input
+                  type="text"
+                  id="custom-other-places"
+                  name="otherPlaces"
+                  placeholder="e.g. Coffee plantation, Tanah Lot, or a specific restaurant"
+                />
+              </div>
+              <p class="field-error" id="error-custom-selection" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <aside class="custom-trip-sidebar reveal" style="--reveal-delay: 100ms" aria-label="Custom trip summary and quote request">
+            <div class="booking-card custom-summary-card">
+              <h3>Your Custom Day</h3>
+
+              <div class="custom-summary-box" id="custom-summary-box">
+                <p class="summary-empty" id="custom-summary-empty">
+                  No destinations selected yet. Pick places on the left or enter other places you want to visit.
+                </p>
+                <ul class="summary-list" id="custom-summary-list" hidden></ul>
+                <div class="summary-time-row">
+                  <span>Estimated visit time (excluding travel time)</span>
+                  <strong id="custom-total-time">0 hours</strong>
+                </div>
+              </div>
+
+              <div class="status-banner custom-warning-banner" id="custom-route-warning" role="status" hidden>
+                This may be too much for one day. We will suggest a better route.
+              </div>
+
+              <div class="status-banner" id="custom-whatsapp-status" role="status" hidden></div>
+
+              <form id="custom-trip-form" novalidate>
+                <div class="field">
+                  <label for="custom-name">Name</label>
+                  <input
+                    type="text"
+                    id="custom-name"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Your full name"
+                    required
+                  />
+                  <p class="field-error" id="error-custom-name" aria-live="polite"></p>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="custom-date">Date</label>
+                    <input type="date" id="custom-date" name="date" required />
+                    <p class="field-error" id="error-custom-date" aria-live="polite"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="custom-guests">Guests</label>
+                    <input
+                      type="number"
+                      id="custom-guests"
+                      name="guests"
+                      min="1"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="2"
+                      required
+                    />
+                    <p class="field-error" id="error-custom-guests" aria-live="polite"></p>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="custom-pickup">Pickup hotel / area</label>
+                    <input
+                      type="text"
+                      id="custom-pickup"
+                      name="pickup"
+                      placeholder="e.g. Ubud, Seminyak, Canggu"
+                      required
+                    />
+                    <p class="field-error" id="error-custom-pickup" aria-live="polite"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="custom-pickup-time">Pickup time</label>
+                    <input
+                      type="time"
+                      id="custom-pickup-time"
+                      name="pickupTime"
+                      value="08:30"
+                      required
+                    />
+                    <p class="field-error" id="error-custom-pickup-time" aria-live="polite"></p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="custom-notes">Notes (optional)</label>
+                  <textarea
+                    id="custom-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Any pace preferences, luggage, or special requests"
+                  ></textarea>
+                </div>
+
+                <p class="custom-price-note">We will confirm the route and price on WhatsApp.</p>
+
+                <button type="submit" class="btn btn-primary btn-full" id="custom-submit">
+                  Request a Quote
+                </button>
+
+                <p class="form-feedback" id="custom-form-feedback" role="alert" aria-live="polite"></p>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Services -->
+    <section class="section section-tinted" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">What We Arrange</p>
@@ -452,6 +592,7 @@
         <a href="#home">Home</a>
         <a href="#about">About Us</a>
         <a href="#tours">Tours</a>
+        <a href="#custom-trip">Custom Trip</a>
         <a href="#services">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#reviews">Reviews</a>
