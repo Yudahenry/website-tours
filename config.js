@@ -263,6 +263,15 @@ const SITE_CONFIG = {
       placeholderColor: "#1e4434"
     },
     {
+      id: "dest-kecak-uluwatu",
+      name: "Kecak Dance Uluwatu",
+      area: "South Bali",
+      durationMinutes: 75,
+      durationLabel: "About 1 hr 15 min",
+      image: "images/south-kecak-uluwatu.jpg",
+      placeholderColor: "#243b2f"
+    },
+    {
       id: "dest-padang-beach",
       name: "Padang Padang & Melasti Coast",
       area: "South Bali",
